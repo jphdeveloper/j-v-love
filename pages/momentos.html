@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuerdos - J&V</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts para cursiva y botones -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital@1&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="../public/assets/icons/icon.png" type="image/png">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="../public/styles.css">
+    
+    <script>
+        // Variable global para usar tulipan2.png
+        window.TULIPAN_IMAGE = 'amor2.png';
+        // Deshabilitar tulipanes en esta página
+        window.DISABLE_TULIPANES = false;
+    </script>
+    
+    <style>
+        /* Botón de volver - Estilo profesional */
+        .btn-back {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #6366ff;
+            border: 2px solid var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(193, 191, 251, 0.4);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            color: var(--white);
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .btn-back:hover {
+            transform: scale(1.15) rotate(-10deg);
+            box-shadow: 0 10px 35px rgba(197, 191, 251, 0.6);
+        }
+        
+        .btn-back:active {
+            transform: scale(1.05) rotate(-5deg);
+        }
+        
+        @media (max-width: 768px) {
+            .btn-back {
+                top: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+        
+        /* Carrusel de fotos en cuerda */
+        .photo-string-container {
+            position: relative;
+            width: 100%;
+            margin: 0;
+        }
+        
+        /* La cuerda con curvatura */
+        .rope-container {
+            position: relative;
+            width: 100%;
+            height: 60px;
+            margin-bottom: -70px;
+        }
+        
+        .rope-svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .rope-curve {
+            fill: none;
+            stroke: url(#ropeGradient);
+            stroke-width: 4;
+            stroke-linecap: round;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+        }
+        
+        /* Contenedor de fotos */
+        .photo-carousel {
+            display: flex;
+            gap: 30px;
+            overflow-x: scroll;
+            scroll-behavior: auto;
+            padding: 60px 20px 40px;
+            margin: 0 -20px;
+            scrollbar-width: none;
+            scroll-snap-type: none;
+        }
+        
+        .photo-carousel::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Item de foto */
+        .photo-item {
+            flex: 0 0 300px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.6s ease-out;
+            scroll-snap-align: start;
+        }
+        
+        /* Clip/Ganchito - conectado a la cuerda */
+        .clip {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 45px;
+            background: linear-gradient(135deg, #2800ba 0%, #0a0021 100%);
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+            z-index: 10;
+        }
+        
+        .clip::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 8px;
+            background: #6366ff;
+            border-radius: 50%;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Línea de conexión entre clip y cuerda */
+        .clip::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 4px;
+            background: linear-gradient(to top, #d4a574, #c09060);
+            box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Foto individual */
+        .photo-item img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            background: white;
+            border: 10px solid white;
+            border-bottom: 30px solid white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: rotate(var(--rotation, -2deg));
+        }
+        
+        .photo-item img:hover {
+            transform: rotate(var(--rotation, -2deg)) scale(1.05);
+            box-shadow: 0 12px 35px rgba(160, 150, 249, 0.4);
+        }
+        
+        /* Animación de entrada */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .photo-string-container {
+                padding: 60px 10px 30px;
+            }
+            
+            .photo-item {
+                flex: 0 0 220px;
+            }
+            
+            .photo-item img {
+                height: 240px;
+            }
+            
+            .rope {
+                top: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo difuminado decorativo -->
+    <div id="floral-background" class="fixed inset-0 pointer-events-none z-0" style="background-image: url('../public/assets/examples/flores1.png'); background-size: auto; background-position: center; background-repeat: repeat; opacity: 0.15; filter: blur(2px); background-attachment: fixed;"></div>
+    
+    <!-- Overlay difuminado semi-transparente -->
+    <div class="fixed inset-0 pointer-events-none z-0" style="background: radial-gradient(circle at center, rgba(255, 255, 255, 0.3) 0%, rgba(251, 191, 228, 0.1) 50%, rgba(251, 191, 228, 0.05) 100%);"></div>
+    
+    <!-- Contenedor de tulipanes animados -->
+    <div id="tulipanes-container" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div>
+    
+    <!-- Botón de volver al inicio -->
+    <button class="btn-back" onclick="window.location.href='../index.html'" title="Volver al inicio">
+        <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            width="20" 
+            height="20" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="currentColor" 
+            stroke-width="2.2" 
+            stroke-linecap="round" 
+            stroke-linejoin="round"
+        >
+            <path d="M19 12H5"/>
+            <path d="M12 19l-7-7 7-7"/>
+        </svg>
+    </button>
+    
+    <!-- Contenedor principal -->
+    <div class="min-h-screen w-full flex flex-col items-center justify-center relative z-20">
+        
+        <!-- Título -->
+        <h1 class="title-cursive-3 text-center glow-text-2 animate-fadeIn">
+            Recuerdos Inolvidables
+        </h1>
+        <!-- Subtítulo -->
+        <p class="text-center text-gray-600 italic text-base mb-8 animate-fadeIn font-light" style="animation-delay: 0.4s; font-family: 'Playfair Display', serif;">
+            cada lugar cuenta una historia diferente
+        </p>
+        
+        <!-- Carrusel de fotos en cuerda -->
+        <div class="photo-string-container">
+            <!-- Cuerda curva con SVG -->
+            <div class="rope-container">
+                <svg class="rope-svg" viewBox="0 0 1400 60" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="ropeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#0a0a0a;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#242424;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#171717;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Curva suave de la cuerda (cóncava, hacia abajo) -->
+                    <path class="rope-curve" d="M 0 15 Q 700 45 1400 15" />
+                </svg>
+            </div>
+            
+            <!-- Carousel de fotos -->
+            <div class="photo-carousel" id="photoCarousel">
+                <!-- Las fotos se generarán con JavaScript -->
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Scripts para animaciones y funcionalidad -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const carousel = document.getElementById('photoCarousel');
+            const basePath = '../public/assets/memories/';
+            
+            // Función para crear una foto
+            function createPhotoItem(index) {
+                const photoItem = document.createElement('div');
+                photoItem.className = 'photo-item';
+                
+                // Rotación aleatoria (-3 a 3 grados)
+                const rotation = (Math.random() * 6 - 3);
+                photoItem.style.setProperty('--rotation', rotation + 'deg');
+                
+                // Clip
+                const clip = document.createElement('div');
+                clip.className = 'clip';
+                
+                // Imagen
+                const img = document.createElement('img');
+                img.src = basePath + index + '.jpeg';
+                img.alt = 'Momento ' + index;
+                img.loading = 'lazy';
+                
+                photoItem.appendChild(clip);
+                photoItem.appendChild(img);
+                return photoItem;
+            }
+            
+            // Crear las 41 fotos TRES VECES para efecto infinito
+            for (let cycle = 0; cycle < 3; cycle++) {
+                for (let i = 1; i <= 41; i++) {
+                    carousel.appendChild(createPhotoItem(i));
+                }
+            }
+            
+            // Auto-scroll continuo y suave
+            let scrollSpeed = 0.5; // píxeles por frame
+            let isAutoScrolling = true;
+            let lastInteractionTime = Date.now();
+            
+            const autoScrollInterval = setInterval(() => {
+                if (isAutoScrolling && carousel) {
+                    carousel.scrollLeft += scrollSpeed;
+                    
+                    // Cuando llega al segundo tercio, reinicia suavemente
+                    const totalWidth = carousel.scrollWidth / 3;
+                    if (carousel.scrollLeft >= totalWidth * 2 - 50) {
+                        carousel.scrollLeft = totalWidth - 10;
+                    }
+                }
+            }, 30); // Actualización cada 30ms
+            
+            // Pausar/reanudar al interactuar
+            carousel.addEventListener('mousedown', () => {
+                isAutoScrolling = false;
+                lastInteractionTime = Date.now();
+            });
+            
+            carousel.addEventListener('mouseup', () => {
+                lastInteractionTime = Date.now();
+                // Reanudar después de 2 segundos de inactividad
+                setTimeout(() => {
+                    if (Date.now() - lastInteractionTime >= 1900) {
+                        isAutoScrolling = true;
+                    }
+                }, 2000);
+            });
+            
+            carousel.addEventListener('mouseleave', () => {
+                lastInteractionTime = Date.now();
+                // Reanudar después de 2 segundos de inactividad
+                setTimeout(() => {
+                    if (Date.now() - lastInteractionTime >= 1900) {
+                        isAutoScrolling = true;
+                    }
+                }, 2000);
+            });
+            
+            // Touch events para móvil
+            carousel.addEventListener('touchstart', () => {
+                isAutoScrolling = false;
+            });
+            
+            carousel.addEventListener('touchend', () => {
+                isAutoScrolling = true;
+            });
+        });
+    </script>
+    
+    <script src="../public/index.js"></script>
+    
+</body>
+</html>

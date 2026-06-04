@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J&V - Nuestra Historia</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts para cursiva y botones -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital@1&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="public/assets/icons/icon.png" type="image/png">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="public/styles.css">
+</head>
+<body>
+    <!-- Fondo difuminado decorativo -->
+    <div id="floral-background" class="fixed inset-0 pointer-events-none z-0" style="background-image: url('public/assets/examples/flores2.png'); background-size: auto; background-position: center; background-repeat: repeat; opacity: 0.15; filter: blur(2px); background-attachment: fixed;"></div>
+    
+    <!-- Overlay difuminado semi-transparente -->
+    <div class="fixed inset-0 pointer-events-none z-0" style="background: radial-gradient(circle at center, rgba(255, 255, 255, 0.3) 0%, rgba(251, 191, 228, 0.1) 50%, rgba(251, 191, 228, 0.05) 100%);"></div>
+    
+    <!-- Contenedor de tulipanes animados -->
+    <div id="tulipanes-container" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div>
+    
+    <!-- Contenedor principal -->
+    <div class="min-h-screen flex flex-col items-center justify-center px-4 py-8 relative z-20">
+        
+        <!-- Logo circular -->
+        <div class="mb-12 md:mb-16 logo-container">
+
+            <!-- Corazones CSS puros (no emojis) -->
+            <div class="heart-particle"></div>
+            <div class="heart-particle"></div>
+            <div class="heart-particle"></div>
+            <div class="heart-particle"></div>
+            <div class="heart-particle"></div>
+            <div class="heart-particle"></div>
+
+            <img 
+                src="public/assets/icons/logo.jpeg" 
+                alt="Juan & Valentina Logo" 
+                class="w-40 h-40 md:w-48 md:h-48 rounded-full object-cover"
+            >
+        </div>
+        
+        <!-- Título principal con glow -->
+        <h1 class="title-cursive text-center mb-4 animate-fadeIn glow-text">
+            Juan & Valentina
+        </h1>
+        
+        <!-- Descripción romántica -->
+        <p class="text-center text-rose-dark italic text-sm md:text-base mb-4 animate-fadeIn font-light" style="animation-delay: 0.2s; font-family: 'Playfair Display', serif; line-height: 1.8;">
+            Un viaje lleno de momentos especiales que recordaremos por siempre
+        </p>
+        
+        <!-- Subtítulo -->
+        <p class="text-center text-gray-600 italic text-base mb-2 animate-fadeIn font-light" style="animation-delay: 0.4s; font-family: 'Playfair Display', serif;">
+            Desde un 4 de Diciembre...
+        </p>
+        
+        <!-- Contador de días -->
+        <div class="text-center mb-12 md:mb-16 animate-fadeIn" style="animation-delay: 0.6s;">
+            <p class="text-rose-primary text-2xl md:text-3xl font-semibold" style="font-family: 'Poppins', sans-serif;">
+                <span id="days-counter">0</span> días juntos
+            </p>
+            <img src="public/assets/icons/globos.png" alt="Globos" class="w-8 h-8 mx-auto mt-2">
+        </div>
+        
+        <!-- Grid de botones -->
+        <div class="grid grid-cols-1 gap-6 md:gap-8 w-full max-w-2xl">
+            
+            <!-- Botón 1 - History Love -->
+            <a href="pages/history.html" class="btn-link rounded-full">
+                <img src="public/assets/icons/pajaros.png" alt="Pajaros" class="w-7 h-7">
+                <span>Historia de Amor</span>
+            </a>
+            
+            <!-- Botón 2 - Nuestros Momentos -->
+            <a href="pages/momentos.html" class="btn-link rounded-full">
+                <img src="public/assets/icons/recuerdos.png" alt="Recuerdos" class="w-7 h-7">
+                <span>Nuestros Momentos</span>
+            </a>
+            
+            <!-- Botón 3 - Carta Especial -->
+            <a href="pages/carta.html" class="btn-link rounded-full">
+                <img src="public/assets/icons/carta.png" alt="Carta" class="w-7 h-7">
+                <span>Dedicatoria</span>
+            </a>
+            
+            <!-- Botón 4 - Juego de Preguntas -->
+            <!-- <a href="pages/preguntas.html" class="btn-link rounded-full">
+                <img src="public/assets/icons/preguntas.png" alt="Preguntas" class="w-7 h-7">
+                <span>Juego de Preguntas</span>
+            </a> -->
+            
+        </div>
+        <footer class="w-full py-8 mt-2 flex items-center justify-center">
+            <p class="text-center text-gray-700 italic text-base mb-2 animate-fadeIn font-light" style="animation-delay: 0.1s; font-family: 'Playfair Display', serif;">
+                "Que la vida me siga llenando de momentos bonitos y siempre contigo"
+            </p>
+        </footer>
+    </div>
+    
+    <!-- Scripts para animaciones y funcionalidad -->
+    <script src="public/index.js"></script>
+    
+</body>
+</html>

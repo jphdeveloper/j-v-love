@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Preguntas - J&V</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts para cursiva y botones -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital@1&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="../public/assets/icons/icon.png" type="image/png">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="../public/styles.css">
+    
+    <script>
+        // Variable global para usar tulipan2.png
+        window.TULIPAN_IMAGE = 'tulipan2.png';
+    </script>
+    
+    <style>
+        /* Botón de volver - Estilo profesional */
+        .btn-back {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rose-primary) 0%, var(--rose-dark) 100%);
+            border: 2px solid var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(251, 191, 228, 0.4);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            color: var(--white);
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .btn-back:hover {
+            transform: scale(1.15) rotate(-10deg);
+            box-shadow: 0 10px 35px rgba(251, 191, 228, 0.6);
+        }
+        
+        .btn-back:active {
+            transform: scale(1.05) rotate(-5deg);
+        }
+        
+        @media (max-width: 768px) {
+            .btn-back {
+                top: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo difuminado decorativo -->
+    <div id="floral-background" class="fixed inset-0 pointer-events-none z-0" style="background-image: url('../public/assets/examples/Pink Sweet Aesthetic Tulip Watercolor Hello April Instagram Story.png'); background-size: auto; background-position: center; background-repeat: repeat; opacity: 0.15; filter: blur(2px); background-attachment: fixed;"></div>
+    
+    <!-- Overlay difuminado semi-transparente -->
+    <div class="fixed inset-0 pointer-events-none z-0" style="background: radial-gradient(circle at center, rgba(255, 255, 255, 0.3) 0%, rgba(251, 191, 228, 0.1) 50%, rgba(251, 191, 228, 0.05) 100%);"></div>
+    
+    <!-- Contenedor de tulipanes animados -->
+    <div id="tulipanes-container" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div>
+    
+    <!-- Botón de volver al inicio -->
+    <button class="btn-back" onclick="window.location.href='../index.html'" title="Volver al inicio">
+        ←
+    </button>
+    
+    <!-- Contenedor principal -->
+    <div class="min-h-screen flex flex-col items-center justify-center px-4 py-8 relative z-20">
+        
+        <!-- Contenido de Juego de Preguntas -->
+        <div class="max-w-4xl w-full">
+            <h1 class="title-cursive text-center mb-8 glow-text animate-fadeIn">
+                Juego de Preguntas
+            </h1>
+            
+            <!-- Área lista para contenido -->
+            <div class="bg-white bg-opacity-70 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-xl border-2 border-pink-200 animate-slideInUp" style="animation-delay: 0.2s;">
+                <p class="text-gray-500 text-center text-lg italic">
+                    Contenido en construcción...
+                </p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Scripts para animaciones y funcionalidad -->
+    <script src="../public/index.js"></script>
+    
+</body>
+</html>
